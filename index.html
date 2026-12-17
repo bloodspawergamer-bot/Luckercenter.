@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luckercenter · Pet Shop Adopt Me</title>
+<meta name="claude:search" content="Loja de pets de Adopt Me com um palco que mostra um pet por vez, lista com busca e filtros de variação (Mega, Neon, Fly, Ride), mochila de compras e histórico de encomendas. O pedido é finalizado pelo WhatsApp. Também conhecida como pet shop ou catálogo de pets.">
+
+<meta name="description" content="Escolha seu pet no palco, guarde na mochila e finalize pelo WhatsApp.">
+<meta name="theme-color" content="#14102b">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🥚</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#14102b;--pn:#211a47;--ln:#3a2f73;--tx:#f4f0ff;--mut:#a79fd0;--pk:#ff7ac6;--mint:#5dffb0;--gold:#ffd25e;--sky:#7ad7ff}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:'Nunito',system-ui,sans-serif;background:radial-gradient(1200px 600px at 20% -10%,#3a2480 0,transparent 60%),radial-gradient(900px 500px at 100% 20%,#6a1f6b55 0,transparent 60%),var(--bg);background-attachment:fixed;color:var(--tx);min-height:100vh;padding-top:env(safe-area-inset-top,0)}
+button{font:inherit;cursor:pointer;border:0;color:inherit;background:none}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+h1,h2,h3,.lil{font-family:'Lilita One',sans-serif;font-weight:400;letter-spacing:.01em}
+.wrap{max-width:1180px;margin:auto;padding:0 16px}
+.bar{display:flex;align-items:center;gap:10px;padding:14px 0}
+.logo{display:flex;align-items:center;gap:10px;font-size:1.5rem}
+.logo img{width:42px;height:42px;border-radius:50%;object-fit:cover}
+.logo small{display:block;font-family:Nunito;font-size:.68rem;color:var(--mut);font-weight:800;margin-top:-4px}
+.sp{flex:1}
+.btn{background:var(--pn);border:2px solid var(--ln);padding:9px 16px;border-radius:99px;font-weight:800;display:flex;gap:8px;align-items:center}
+.btn.hot{background:var(--pk);border-color:var(--pk);color:#2a0a1d}
+.btn b{background:#2a0a1d;color:var(--pk);border-radius:99px;min-width:22px;height:22px;display:grid;place-items:center;font-size:.8rem}
+.layout{display:grid;grid-template-columns:minmax(300px,420px) 1fr;gap:22px;align-items:start;padding-bottom:90px}
+@media(max-width:860px){.layout{grid-template-columns:1fr}}
+/* palco */
+.stage{position:sticky;top:12px;background:linear-gradient(180deg,#2c2160,#1a1438);border:2px solid var(--ln);border-radius:30px;padding:20px;text-align:center;overflow:hidden}
+@media(max-width:860px){.stage{position:relative;top:0}}
+.stage h1{font-size:1.5rem;color:var(--gold);margin-bottom:2px}
+.stage .sub{color:var(--mut);font-size:.9rem;margin-bottom:6px}
+.spot{position:relative;height:230px;display:grid;place-items:center}
+.spot:before{content:"";position:absolute;bottom:14px;width:210px;height:34px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.35),transparent)}
+.spot:after{content:"";position:absolute;top:-30px;width:230px;height:260px;background:conic-gradient(from 180deg at 50% 0,transparent 160deg,rgba(255,236,160,.16) 175deg,rgba(255,236,160,.16) 185deg,transparent 200deg)}
+#pet{font-size:8.5rem;line-height:1;position:relative;z-index:1;filter:drop-shadow(0 14px 18px rgba(0,0,0,.4));animation:bob 3s ease-in-out infinite}
+#pet.neon{filter:drop-shadow(0 0 22px var(--mint)) drop-shadow(0 0 6px var(--mint))}
+#pet.mega{filter:drop-shadow(0 0 20px #ff7ac6) drop-shadow(0 0 20px #7ad7ff);animation:bob 3s ease-in-out infinite,hue 6s linear infinite}
+@keyframes bob{50%{transform:translateY(-12px)}}
+@keyframes hue{to{filter:drop-shadow(0 0 20px #ff7ac6) drop-shadow(0 0 20px #7ad7ff) hue-rotate(360deg)}}
+.nav{position:absolute;top:50%;transform:translateY(-50%);width:42px;height:42px;border-radius:50%;background:#ffffff1a;font-size:1.3rem;z-index:2}
+.nav.l{left:0}.nav.r{right:0}
+.nm{font-size:2rem;line-height:1.1}
+.tags{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:8px 0 12px;min-height:30px}
+.tg{padding:3px 12px;border-radius:99px;font-weight:800;font-size:.82rem;border:2px solid var(--ln)}
+.tg.M{background:linear-gradient(90deg,#ff7ac6,#ffd25e,#5dffb0,#7ad7ff);color:#1a1438;border:0}
+.tg.N{background:#0f3b2a;border-color:var(--mint);color:var(--mint)}
+.tg.F{background:#10334a;border-color:var(--sky);color:var(--sky)}
+.tg.R{background:#4a1a3a;border-color:var(--pk);color:var(--pk)}
+.price{font-family:'Lilita One';font-size:2.4rem;color:var(--mint)}
+.left{color:var(--mut);font-size:.9rem;margin-bottom:12px}
+.take{width:100%;background:var(--gold);color:#2b1d00;font-weight:800;font-size:1.1rem;padding:15px;border-radius:18px;box-shadow:0 6px 0 #b88c1a;transition:transform .1s,box-shadow .1s}
+.take:active{transform:translateY(4px);box-shadow:0 2px 0 #b88c1a}
+.take:disabled{background:#6b6590;box-shadow:none;color:#ddd;cursor:not-allowed}
+/* dex */
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.tools input,.tools select{background:var(--pn);border:2px solid var(--ln);color:var(--tx);padding:12px 16px;border-radius:16px;font:inherit;font-weight:700}
+.tools input{flex:1;min-width:180px}
+.chips{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px}
+.chip{background:var(--pn);border:2px solid var(--ln);padding:6px 14px;border-radius:99px;font-weight:800;color:var(--mut)}
+.chip[aria-pressed=true]{background:var(--tx);color:var(--bg);border-color:var(--tx)}
+.hint{width:100%;font-size:.8rem;color:var(--mut)}
+.dex{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px}
+.tile{background:var(--pn);border:2px solid var(--ln);border-radius:20px;padding:12px 8px;text-align:center;position:relative;transition:transform .12s}
+.tile:hover{transform:translateY(-3px)}
+.tile[aria-current=true]{border-color:var(--gold);box-shadow:0 0 0 3px #ffd25e44}
+.tile .e{font-size:2.8rem;line-height:1.1}
+.tile b{display:block;font-size:.88rem;margin-top:2px}
+.tile span{color:var(--mint);font-weight:800}
+.tile i{position:absolute;top:6px;left:6px;font-style:normal;font-size:.7rem;font-weight:800;background:#0006;border-radius:99px;padding:1px 8px}
+.tile.out{opacity:.45}
+.empty{grid-column:1/-1;text-align:center;color:var(--mut);padding:30px}
+/* gavetas */
+.shade{position:fixed;inset:0;background:#0009;opacity:0;pointer-events:none;transition:.2s;z-index:30}
+.shade.on{opacity:1;pointer-events:auto}
+.sheet{position:fixed;left:0;right:0;bottom:0;max-height:88vh;max-width:560px;margin:auto;background:#1c1640;border:2px solid var(--ln);border-bottom:0;border-radius:28px 28px 0 0;z-index:31;transform:translateY(105%);transition:transform .28s;display:flex;flex-direction:column;padding:18px;padding-bottom:calc(18px + env(safe-area-inset-bottom,0px))}
+.sheet.on{transform:none}
+.sh{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.sh h2{font-size:1.6rem}
+.body{overflow:auto;display:flex;flex-direction:column;gap:9px;flex:1;min-height:90px}
+.line{display:flex;align-items:center;gap:12px;background:var(--pn);border-radius:16px;padding:10px}
+.line .e{font-size:2rem}.line div{flex:1;font-size:.93rem}
+.q{display:flex;gap:7px;align-items:center}
+.q button{background:var(--ln);width:28px;height:28px;border-radius:9px;font-weight:800}
+.tot{display:flex;justify-content:space-between;font-family:'Lilita One';font-size:1.5rem;margin:12px 0 8px}
+.sheet input{width:100%;background:var(--pn);border:2px solid var(--ln);color:var(--tx);padding:12px;border-radius:14px;font:inherit;font-weight:700;margin-bottom:8px}
+.wa{width:100%;background:#25d366;color:#04301a;font-weight:800;padding:14px;border-radius:16px;font-size:1.05rem}
+.gh{width:100%;border:2px solid var(--ln);padding:10px;border-radius:16px;margin-top:8px;font-weight:800}
+.ord{background:var(--pn);border-radius:16px;padding:12px;font-size:.9rem}
+.ord span{color:var(--mut)}
+.st{display:inline-block;background:#4a3a0a;color:var(--gold);border-radius:99px;padding:2px 10px;font-size:.78rem;font-weight:800;margin-top:4px}
+.st.ok{background:#0f3b2a;color:var(--mint)}
+.ord button{color:var(--sky);font-weight:800;font-size:.85rem;margin:6px 12px 0 0}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,90px);background:var(--tx);color:var(--bg);padding:12px 20px;border-radius:14px;font-weight:800;z-index:40;transition:.25s}
+.toast.on{transform:translate(-50%,0)}
+.float{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));background:#25d366;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-size:1.6rem;text-decoration:none;box-shadow:0 8px 22px #0008;z-index:15}
+.foot{color:var(--mut);font-size:.85rem;text-align:center;padding:0 0 100px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="bar">
+    <div class="logo"><img src="https://raquelsantos380.github.io/Luckercenter/logo-luckercenter.png?v=1" alt="" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'🥚'}))"><div class="lil">Luckercenter<small>ADOPT ME • PET SHOP</small></div></div>
+    <span class="sp"></span>
+    <button class="btn" id="oOrd">📒 Encomendas</button>
+    <button class="btn hot" id="oBag">🎒 Mochila <b id="count">0</b></button>
+  </div>
+
+  <div class="layout">
+    <section class="stage" aria-live="polite">
+      <h1>Escolha seu Pet.</h1>
+      <p class="sub">Toque num pet da lista para vê-lo no palco.</p>
+      <div class="spot">
+        <button class="nav l" id="prev" aria-label="Pet anterior">‹</button>
+        <div id="pet" aria-hidden="true"></div>
+        <button class="nav r" id="next" aria-label="Próximo pet">›</button>
+      </div>
+      <div class="nm lil" id="nm"></div>
+      <div class="tags" id="tags"></div>
+      <div class="price" id="pr"></div>
+      <div class="left" id="left"></div>
+      <button class="take" id="take">Guardar na mochila</button>
+    </section>
+
+    <section>
+      <div class="tools">
+        <input id="q" type="search" placeholder="Pesquisar pet" aria-label="Pesquisar pet">
+        <select id="sort" aria-label="Ordenar"><option value="desc">Maior preço ↓</option><option value="asc">Menor preço ↑</option><option value="az">Nome A–Z</option></select>
+      </div>
+      <div class="chips" id="chips"></div>
+      <div class="dex" id="dex"></div>
+    </section>
+  </div>
+  <p class="foot">Loja independente, não afiliada ao Roblox nem ao Adopt Me. Nunca pedimos sua senha.</p>
+</div>
+
+<a class="float" id="fw" href="#" target="_blank" rel="noopener" aria-label="Contatar vendedor pelo WhatsApp">💬</a>
+<div class="shade" id="shade"></div>
+
+<div class="sheet" id="bag" role="dialog" aria-label="Mochila">
+  <div class="sh"><h2>🎒 Sua mochila</h2><button class="chip" data-close aria-label="Fechar">✕</button></div>
+  <div class="body" id="lines"></div>
+  <div class="tot"><span>Total</span><span id="total"></span></div>
+  <input id="nick" placeholder="Seu usuário do Roblox" autocomplete="off">
+  <button class="wa" id="go">Finalizar pelo WhatsApp</button>
+  <button class="gh" id="pix">Copiar chave Pix</button>
+</div>
+<div class="sheet" id="ords" role="dialog" aria-label="Suas encomendas">
+  <div class="sh"><h2>📒 Suas encomendas</h2><button class="chip" data-close aria-label="Fechar">✕</button></div>
+  <div class="body" id="ol"></div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/* ============ CONFIGURE AQUI ============ */
+const CONFIG={whatsapp:"5512988518977",pix:"SUA-CHAVE-PIX-AQUI"};
+// v = variação: M Mega, N Neon, F Fly, R Ride (combine: MFR, NFR, FR...), Normal ou Outros
+// EXEMPLOS: troque pelos pets reais da sua loja
+const PETS=[
+ {nome:"Shadow Dragon",v:"Normal",preco:120,estoque:1,e:"🐉"},
+ {nome:"Frost Dragon",v:"NFR",preco:95,estoque:2,e:"🐲"},
+ {nome:"Bat Dragon",v:"MFR",preco:150,estoque:1,e:"🦇"},
+ {nome:"Giraffe",v:"FR",preco:35,estoque:4,e:"🦒"},
+ {nome:"Owl",v:"N",preco:40,estoque:3,e:"🦉"},
+ {nome:"Unicorn",v:"R",preco:28,estoque:5,e:"🦄"},
+ {nome:"Parrot",v:"F",preco:15,estoque:6,e:"🦜"},
+ {nome:"Turtle",v:"M",preco:60,estoque:2,e:"🐢"},
+ {nome:"Crow",v:"Normal",preco:20,estoque:8,e:"🐦‍⬛"},
+ {nome:"Evil Unicorn",v:"NFR",preco:80,estoque:2,e:"😈"},
+ {nome:"Arctic Reindeer",v:"FR",preco:30,estoque:3,e:"🦌"},
+ {nome:"Pet Especial",v:"Outros",preco:10,estoque:9,e:"🎁"}
+];
+/* ======================================== */
+const NOMES={M:"Mega",N:"Neon",F:"Fly",R:"Ride"};
+const FILTROS=["Todas","M","N","F","R","Normal","Outros"];
+const $=s=>document.querySelector(s);
+const brl=n=>n.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+const wa=t=>`https://wa.me/${CONFIG.whatsapp}${t?`?text=${encodeURIComponent(t)}`:""}`;
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}};
+const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+PETS.forEach((p,i)=>p.id=i);
+let bag=load("lk_bag",{}),orders=load("lk_ord",[]),f="Todas",sel=0,list=PETS;
+const toast=m=>{const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove("on"),2000)};
+const traits=v=>"MNFR".split("").filter(c=>v.includes(c));
+const label=v=>traits(v).length?traits(v).map(c=>NOMES[c]).join(" "):v;
+$("#fw").href=wa("Olá! Vim pela loja Luckercenter.");
+
+function chips(){
+  $("#chips").innerHTML=FILTROS.map(k=>`<button class="chip" aria-pressed="${k===f}" data-f="${k}">${k==="Todas"?"Todas":NOMES[k]||k}</button>`).join("")+`<span class="hint">O filtro mostra todo pet que tenha aquela característica (ex.: Neon inclui N e NFR).</span>`;
+}
+function filtrar(){
+  const q=$("#q").value.trim().toLowerCase(),s=$("#sort").value;
+  list=PETS.filter(p=>(f==="Todas"||(NOMES[f]?p.v.includes(f):p.v===f))&&p.nome.toLowerCase().includes(q));
+  list.sort((a,b)=>s==="asc"?a.preco-b.preco:s==="az"?a.nome.localeCompare(b.nome):b.preco-a.preco);
+  if(!list.some(p=>p.id===sel)&&list.length)sel=list[0].id;
+  dex();palco();
+}
+function dex(){
+  $("#dex").innerHTML=list.length?list.map(p=>`<button class="tile ${p.estoque<1?"out":""}" data-sel="${p.id}" aria-current="${p.id===sel}"><i>${p.v}</i><div class="e">${p.e}</div><b>${p.nome}</b><span>${brl(p.preco)}</span></button>`).join(""):`<p class="empty">Nenhum pet encontrado. Tente outra busca.</p>`;
+}
+function palco(){
+  const p=PETS[sel],ok=p&&list.length;
+  if(!ok){$("#nm").textContent="Sem resultados";$("#pet").textContent="🥚";$("#tags").innerHTML="";$("#pr").textContent="";$("#left").textContent="";$("#take").disabled=true;return}
+  const t=traits(p.v);
+  $("#pet").textContent=p.e;$("#pet").className=t.includes("M")?"mega":t.includes("N")?"neon":"";
+  $("#nm").textContent=p.nome;
+  $("#tags").innerHTML=(t.length?t.map(c=>`<span class="tg ${c}">${NOMES[c]}</span>`):[`<span class="tg">${p.v}</span>`]).join("");
+  $("#pr").textContent=brl(p.preco);
+  const em=(bag[p.id]||0);
+  $("#left").textContent=p.estoque>0?`${p.estoque} em estoque${em?` · ${em} na sua mochila`:""}`:"Esgotado";
+  $("#take").disabled=p.estoque<1;$("#take").textContent=p.estoque<1?"Esgotado":"Guardar na mochila";
+}
+function step(d){if(!list.length)return;let i=list.findIndex(p=>p.id===sel);sel=list[(i+d+list.length)%list.length].id;dex();palco()}
+function drawBag(){
+  const ids=Object.keys(bag).filter(i=>PETS[i]);let tot=0,n=0;
+  $("#lines").innerHTML=ids.length?ids.map(i=>{const p=PETS[i],q=bag[i];tot+=p.preco*q;n+=q;return `<div class="line"><span class="e">${p.e}</span><div><b>${p.nome} (${p.v})</b><br>${brl(p.preco*q)}</div><div class="q"><button data-m="${i}" aria-label="Diminuir">−</button><b>${q}</b><button data-p="${i}" aria-label="Aumentar">+</button></div></div>`}).join(""):`<p class="empty">Sua mochila está vazia.</p>`;
+  $("#count").textContent=n;$("#total").textContent=brl(tot);save("lk_bag",bag);palco();
+}
+function drawOrds(){
+  $("#ol").innerHTML=orders.length?orders.map((o,i)=>`<div class="ord"><b>Pedido #${o.n} · ${brl(o.total)}</b><br><span>${o.data}<br>${o.itens}</span><br><span class="st ${o.ok?"ok":""}">${o.ok?"Entregue":"Aguardando"}</span><br><button data-done="${i}">${o.ok?"Marcar pendente":"Já recebi"}</button><button data-wa="${i}">Falar sobre o pedido</button></div>`).join(""):`<p class="empty">Nenhuma encomenda ainda.</p>`;
+}
+function open(id){document.querySelectorAll(".sheet").forEach(s=>s.classList.remove("on"));if(id)$(id).classList.add("on");$("#shade").classList.toggle("on",!!id)}
+
+document.addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;const d=b.dataset;
+  if(d.f){f=d.f;chips();filtrar()}
+  if(d.sel){sel=+d.sel;dex();palco();if(innerWidth<=860)scrollTo({top:0,behavior:"smooth"})}
+  if(d.p){if(bag[d.p]<PETS[d.p].estoque)bag[d.p]++;else toast("Estoque máximo atingido");drawBag()}
+  if(d.m){if(--bag[d.m]<=0)delete bag[d.m];drawBag()}
+  if(d.done){orders[d.done].ok=!orders[d.done].ok;save("lk_ord",orders);drawOrds()}
+  if(d.wa){const o=orders[d.wa];open();window.open(wa(`Olá! Sobre meu pedido #${o.n} (${o.itens}).`),"_blank","noopener")}
+  if("close" in d)open();
+});
+$("#take").onclick=()=>{const p=PETS[sel];if((bag[sel]||0)>=p.estoque)return toast("Estoque máximo atingido");bag[sel]=(bag[sel]||0)+1;drawBag();toast(p.nome+" na mochila ✓")};
+$("#prev").onclick=()=>step(-1);$("#next").onclick=()=>step(1);
+$("#q").oninput=filtrar;$("#sort").onchange=filtrar;
+$("#oBag").onclick=()=>open("#bag");$("#oOrd").onclick=()=>{drawOrds();open("#ords")};$("#shade").onclick=()=>open();
+document.addEventListener("keydown",e=>{if(e.key==="Escape")open();if(e.target.matches("input,select"))return;if(e.key==="ArrowLeft")step(-1);if(e.key==="ArrowRight")step(1)});
+$("#pix").onclick=()=>{const ok=()=>toast("Chave Pix copiada ✓");navigator.clipboard?navigator.clipboard.writeText(CONFIG.pix).then(ok,()=>toast(CONFIG.pix)):toast(CONFIG.pix)};
+$("#go").onclick=()=>{
+  const ids=Object.keys(bag).filter(i=>PETS[i]);if(!ids.length)return toast("Coloque um pet na mochila");
+  const nick=$("#nick").value.trim();if(!nick)return toast("Informe seu usuário do Roblox");
+  let tot=0;const ls=ids.map(i=>{const p=PETS[i],q=bag[i];tot+=p.preco*q;return `${q}x ${p.nome} (${p.v}) – ${brl(p.preco*q)}`});
+  const n=Date.now().toString().slice(-6);
+  orders.unshift({n,total:tot,itens:ls.join("; "),data:new Date().toLocaleString("pt-BR"),ok:false});save("lk_ord",orders);
+  const msg=`Olá! Quero fazer o pedido #${n} na Luckercenter:\n\n${ls.map(x=>"• "+x).join("\n")}\n\nTotal: ${brl(tot)}\nUsuário Roblox: ${nick}\n\nComo faço o pagamento?`;
+  bag={};drawBag();open();window.open(wa(msg),"_blank","noopener");toast("Pedido enviado! Veja em Encomendas");
+};
+chips();filtrar();drawBag();
+</script>
+</body>
+</html>
